@@ -1,0 +1,35 @@
+@model IEnumerable<UCMS.Models.Message>
+
+@{
+    ViewData["Title"] = "Sent Messages";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+    <h2>Sent Messages</h2>
+    <div>
+        <a asp-action="Index" class="btn btn-outline-primary">Back to Inbox</a>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-light text-center border p-5">
+        You haven't sent any messages yet.
+    </div>
+}
+else
+{
+    <div class="list-group shadow-sm">
+        @foreach (var msg in Model)
+        {
+            <div class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between mb-1">
+                    <h5 class="mb-1">To: @msg.Receiver.FirstName @msg.Receiver.LastName</h5>
+                    <small class="text-muted">@msg.SentAt.ToString("MMM dd, HH:mm")</small>
+                </div>
+                <p class="mb-1">@msg.MessageText</p>
+                <small class="text-muted">Email: @msg.Receiver.Email</small>
+            </div>
+        }
+    </div>
+}

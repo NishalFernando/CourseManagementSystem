@@ -1,0 +1,123 @@
+@{
+    ViewData["Title"] = "Home Page";
+    var userName = Context.Session.GetString("UserName");
+    var role = Context.Session.GetString("UserRole");
+}
+
+@if (role == null)
+{
+    <!-- Hero Section for Guest Users -->
+    <div class="hero-section text-center animate-fade-in">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <i class="fas fa-graduation-cap fa-3x text-info mb-3"></i>
+                    <h1 class="display-5 fw-bold mb-2">Elevate Your Learning</h1>
+                    <p class="lead mb-4 opacity-75">UCMS is the all-in-one University Course Management System designed to simplify academic workflows.</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-info btn-lg px-4 py-2 fw-bold text-white shadow-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i> Get Started
+                        </a>
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-light btn-lg px-4 py-2 fw-bold shadow-lg">
+                            <i class="fas fa-user-plus me-2"></i> Join Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="container py-4 mt-n4">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="card p-4 h-100 border-0 shadow-sm rounded-4">
+                    <div class="text-info mb-3"><i class="fas fa-book-reader fa-3x"></i></div>
+                    <h4 class="fw-bold">Course Access</h4>
+                    <p class="text-muted small">Easily access all your course materials, lecture notes, and assignments in one place.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4 h-100 border-0 shadow-sm rounded-4">
+                    <div class="text-success mb-3"><i class="fas fa-tasks fa-3x"></i></div>
+                    <h4 class="fw-bold">Assignments</h4>
+                    <p class="text-muted small">Stay updated with upcoming deadlines and submit your assignments with just a few clicks.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4 h-100 border-0 shadow-sm rounded-4">
+                    <div class="text-primary mb-3"><i class="fas fa-comments fa-3x"></i></div>
+                    <h4 class="fw-bold">Seamless Messaging</h4>
+                    <p class="text-muted small">Communicate directly with your lecturers and peers through our integrated messaging system.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <!-- Personalized Dashboard for Logged-in Users -->
+    <div class="container mt-4 animate-fade-in">
+        <div class="bg-white p-5 rounded-4 shadow-sm mb-5 border-start border-info border-5">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2 class="fw-bold text-navy">Welcome back, @userName!</h2>
+                    <p class="lead text-muted mb-0">You are currently logged in as a <span class="badge bg-info text-white">@role</span>.</p>
+                </div>
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    <div class="text-muted small">
+                        <i class="fas fa-calendar-alt me-1"></i> @DateTime.Now.ToString("MMMM dd, yyyy")
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (role == "Admin")
+        {
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                        <div class="card-body p-4 text-center">
+                            <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+                                <i class="fas fa-users fa-2x"></i>
+                            </div>
+                            <h2 class="fw-bold mb-1">@ViewBag.UserCount</h2>
+                            <p class="text-muted fw-medium mb-4">Total Users</p>
+                            <a asp-controller="Account" asp-action="Users" class="btn btn-outline-primary w-100 rounded-pill">
+                                <i class="fas fa-users-cog me-2"></i> Manage Users
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                        <div class="card-body p-4 text-center">
+                            <div class="rounded-circle bg-success bg-opacity-10 text-success d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+                                <i class="fas fa-book fa-2x"></i>
+                            </div>
+                            <h2 class="fw-bold mb-1">@ViewBag.CourseCount</h2>
+                            <p class="text-muted fw-medium mb-4">Total Courses</p>
+                            <a asp-controller="Course" asp-action="Index" class="btn btn-outline-success w-100 rounded-pill">
+                                <i class="fas fa-edit me-2"></i> Manage Courses
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                        <div class="card-body p-4 text-center">
+                            <div class="rounded-circle bg-info bg-opacity-10 text-info d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+                                <i class="fas fa-chart-line fa-2x"></i>
+                            </div>
+                            <h2 class="fw-bold mb-1">@ViewBag.EnrollmentCount</h2>
+                            <p class="text-muted fw-medium mb-4">Total Enrollments</p>
+                            <a asp-controller="Enrollment" asp-action="Stats" class="btn btn-outline-info w-100 rounded-pill">
+                                <i class="fas fa-eye me-2"></i> View Statistics
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

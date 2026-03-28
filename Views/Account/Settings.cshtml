@@ -1,0 +1,126 @@
+@{
+    ViewData["Title"] = "Account Settings";
+    var isSuperAdmin = Model.Role.RoleName == "Super Admin";
+}
+
+<div class="row justify-content-center mt-4 animate-fade-in">
+    <div class="col-md-8 col-lg-7">
+        <div class="card auth-card shadow-lg border-0 mb-5">
+            <div class="card-header bg-white text-center py-4 border-0">
+                <i class="fas fa-user-cog fa-3x text-info mb-3"></i>
+                <h3 class="fw-bold text-navy">Account Settings</h3>
+                <p class="text-muted small">Manage your profile and account security</p>
+            </div>
+            <div class="card-body px-4 pb-5">
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger border-0 shadow-sm small mb-4">
+                        <i class="fas fa-exclamation-circle me-2"></i> @TempData["Error"]
+                    </div>
+                }
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success border-0 shadow-sm small mb-4">
+                        <i class="fas fa-check-circle me-2"></i> @TempData["Success"]
+                    </div>
+                }
+
+                <div class="mb-5">
+                    <h5 class="fw-bold text-navy mb-3"><i class="fas fa-id-card me-2 text-info"></i>Profile Information</h5>
+                    <div class="bg-light rounded-4 p-4 shadow-sm border">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label class="text-muted small fw-bold text-uppercase d-block mb-1">First Name</label>
+                                <div class="fw-bold text-navy">@Model.FirstName</div>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="text-muted small fw-bold text-uppercase d-block mb-1">Last Name</label>
+                                <div class="fw-bold text-navy">@Model.LastName</div>
+                            </div>
+                            <div class="col-12">
+                                <label class="text-muted small fw-bold text-uppercase d-block mb-1">Email Address</label>
+                                <div class="fw-bold text-navy">@Model.Email</div>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="text-muted small fw-bold text-uppercase d-block mb-1">Role</label>
+                                <span class="badge bg-info text-white rounded-pill px-3">@Model.Role.RoleName</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Password Change Section -->
+                <div class="mb-5">
+                    <h5 class="fw-bold text-navy mb-3"><i class="fas fa-key me-2 text-info"></i>Security & Password</h5>
+                    <div class="border rounded-4 p-4 shadow-sm">
+                        <form asp-action="ChangePassword" method="post">
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold text-muted">Current Password</label>
+                                <input type="password" name="currentPassword" class="form-control rounded-pill px-3" required />
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-sm-6">
+                                    <label class="form-label small fw-bold text-muted">New Password</label>
+                                    <input type="password" name="newPassword" class="form-control rounded-pill px-3" required />
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="form-label small fw-bold text-muted">Confirm New Password</label>
+                                    <input type="password" name="confirmPassword" class="form-control rounded-pill px-3" required />
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-info text-white rounded-pill px-4 fw-bold shadow-sm">
+                                <i class="fas fa-save me-1"></i> Update Password
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="mb-0">
+                    <h5 class="fw-bold text-danger mb-3"><i class="fas fa-shield-alt me-2"></i>Account Integrity</h5>
+                    <div class="border border-danger border-opacity-25 rounded-4 p-4 shadow-sm bg-danger bg-opacity-10 text-danger bg-opacity-10">
+                        <h6 class="fw-bold">Delete Account</h6>
+                        <p class="small mb-4">Once you delete your account, there is no going back. All your data, enrollments, and progress will be permanently removed.</p>
+                        
+                        @if (isSuperAdmin)
+                        {
+                            <div class="alert alert-light border-0 small mb-0 py-2">
+                                <i class="fas fa-lock me-2"></i> Super Admin accounts are system-protected and cannot be deleted.
+                            </div>
+                        }
+                        else
+                        {
+                            <form asp-action="DeleteSelf" method="post" id="deleteAccountForm">
+                                <button type="button" class="btn btn-danger rounded-pill px-4 fw-bold shadow-sm" 
+                                        onclick="confirmDeleteAccount()">
+                                    <i class="fas fa-trash-alt me-1"></i> Delete My Account
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function confirmDeleteAccount() {
+            Swal.fire({
+                title: 'Are you absolutely sure?',
+                text: "Your account and all associated data will be PERMANENTLY deleted. This action cannot be undone!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, delete my account',
+                cancelButtonText: 'Cancel',
+                borderRadius: '15px'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('deleteAccountForm').submit();
+                }
+            })
+        }
+    </script>
+}

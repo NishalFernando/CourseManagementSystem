@@ -1,0 +1,170 @@
+:root {
+    --primary-color: #0d6efd;
+    --navy-blue: #1b2735;
+    --light-blue: #00DFAE;
+    --bg-gradient: linear-gradient(135deg, #1b2735 0%, #09121d 100%);
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --glass-bg: rgba(255, 255, 255, 0.95);
+}
+
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8fbff;
+    color: #334155;
+    position: relative;
+    min-height: 100vh;
+    padding-bottom: 40px; /* Space for the footer if needed */
+}
+
+.bg-navy {
+    background: var(--bg-gradient) !important;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem !important;
+}
+
+.nav-link:hover {
+    color: var(--light-blue) !important;
+    transform: translateY(-1px);
+}
+
+.main-container {
+    min-height: calc(100vh - 160px);
+    padding-bottom: 80px !important; /* Force extra space at bottom of every page */
+}
+
+/* Card Styles */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Removed overflow: hidden to prevent clipping of bottom buttons */
+}
+
+.card:hover {
+    box-shadow: var(--card-shadow);
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-weight: 600;
+    padding: 1.25rem;
+}
+
+/* Hero Section */
+.hero-section {
+    background: var(--bg-gradient);
+    color: white;
+    padding: 40px 0;
+    border-radius: 0 0 30px 30px;
+    margin-top: -1rem;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0, 223, 174, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+/* Form Styles */
+.form-control, .form-select {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--light-blue);
+    box-shadow: 0 0 0 3px rgba(0, 223, 174, 0.15);
+}
+
+.input-group-text {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-color);
+    border: none;
+    padding: 0.6rem 1.5rem;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
+}
+
+.btn-info {
+    background-color: var(--light-blue);
+    border-color: var(--light-blue);
+    color: #fff;
+}
+
+.btn-info:hover {
+    background-color: #00c99d;
+    border-color: #00c99d;
+    color: #fff;
+}
+
+/* Footer */
+.footer {
+    background-color: white;
+    position: relative;
+    width: 100%;
+    padding: 10px 0;
+    margin-top: 50px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; } /* Removed translateY to avoid container clipping */
+    to { opacity: 1; }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+/* Auth Pages */
+.auth-card {
+    border-top: 4px solid var(--light-blue);
+}
+
+.auth-bg {
+    background-color: #f0f4f8;
+}

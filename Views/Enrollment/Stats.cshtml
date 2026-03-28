@@ -1,0 +1,43 @@
+@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "Enrollment Statistics";
+}
+
+<div class="mb-4">
+    <h2>Enrollment Statistics</h2>
+</div>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-info text-white">
+                    <h5 class="card-title mb-0">@item.CourseCode</h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">@item.CourseName</h6>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span>Enrollments:</span>
+                        <span class="badge @(item.EnrollmentCount >= item.MaxStudents ? "bg-danger" : "bg-success") rounded-pill">
+                            @item.EnrollmentCount / @item.MaxStudents
+                        </span>
+                    </div>
+                    <div class="progress mt-2" style="height: 10px;">
+                        @{
+                            var percentage = (item.EnrollmentCount * 100) / item.MaxStudents;
+                        }
+                        <div class="progress-bar @(percentage >= 80 ? "bg-warning" : "bg-primary")" 
+                             role="progressbar" style="width: @percentage%" 
+                             aria-valuenow="@percentage" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="mt-3">
+    <a asp-controller="Course" asp-action="Index" class="btn btn-secondary">Back to Courses</a>
+</div>

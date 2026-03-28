@@ -1,0 +1,158 @@
+@model UCMS.Models.Assignment
+
+@{
+    ViewData["Title"] = "Submissions";
+}
+
+<div class="mb-4 d-flex justify-content-between align-items-center mt-3 animate-fade-in">
+    <div>
+        <h2 class="fw-bold text-navy mb-1">
+            <i class="fas fa-file-invoice text-info me-2"></i>@Model.Title
+        </h2>
+        <div class="d-flex align-items-center text-muted small">
+            <span class="me-3"><i class="fas fa-award me-1"></i>Max Marks: @Model.MaxMarks</span>
+            <span><i class="fas fa-calendar-alt me-1"></i>Due: @Model.Deadline.ToString("MMM dd, yyyy HH:mm")</span>
+        </div>
+    </div>
+    <a asp-action="Course" asp-route-id="@Model.CourseId" class="btn btn-outline-secondary rounded-pill px-4">
+        <i class="fas fa-arrow-left me-1"></i> Back to Assignments
+    </a>
+</div>
+
+@if (!Model.Submissions.Any())
+{
+    <div class="card border-0 shadow-sm rounded-4 p-5 text-center animate-fade-in">
+        <div class="py-5">
+            <i class="fas fa-user-slash fa-4x text-light-blue opacity-25 mb-3"></i>
+            <h4 class="text-muted">No submissions yet</h4>
+            <p class="text-muted small">Students haven't uploaded their work for this assignment.</p>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden animate-fade-in">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light text-navy fw-bold">
+                    <tr>
+                        <th class="ps-4">Student Name</th>
+                        <th>Email</th>
+                        <th>Submission Date</th>
+                        <th>Submitted File</th>
+                        <th>Marks</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var submission in Model.Submissions)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle bg-navy bg-opacity-10 text-navy d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                                        <i class="fas fa-user small"></i>
+                                    </div>
+                                    <span class="fw-bold text-navy">@submission.Student.FirstName @submission.Student.LastName</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="text-muted small">
+                                    <i class="fas fa-envelope me-1 opacity-50"></i> @submission.Student.Email
+                                </div>
+                            </td>
+                            <td>
+                                <div class="text-muted small">
+                                    <i class="fas fa-clock me-1 opacity-50"></i> @submission.SubmissionDate.ToString("MMM dd, HH:mm")
+                                </div>
+                            </td>
+                            <td>
+                                <a href="@submission.FilePath" target="_blank" class="btn btn-link btn-sm text-decoration-none fw-bold p-0">
+                                    <i class="fas fa-file-download me-1"></i> View Work
+                                </a>
+                            </td>
+                            <td>
+                                @if (submission.Grade != null)
+                                {
+                                    <span class="badge bg-success-subtle text-success px-3 rounded-pill">
+                                        <i class="fas fa-check-circle me-1 small"></i> @submission.Grade.Marks / @Model.MaxMarks
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning-subtle text-warning px-3 rounded-pill">
+                                        <i class="fas fa-pause-circle me-1 small"></i> Pending
+                                    </span>
+                                }
+                            </td>
+                            <td class="text-end pe-4">
+                                @if (submission.Grade == null)
+                                {
+                                    <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#gradeModal-@submission.SubmissionId">
+                                        <i class="fas fa-graduation-cap me-1"></i> Grade
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-light btn-sm rounded-pill px-3" disabled>
+                                        <i class="fas fa-check me-1"></i> Graded
+                                    </button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @foreach (var submission in Model.Submissions)
+    {
+        if (submission.Grade == null)
+        {
+            <!-- Grade Modal -->
+            <div class="modal fade" id="gradeModal-@submission.SubmissionId" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content border-0 shadow-lg rounded-4 text-start text-dark">
+                        <form asp-action="Grade" method="post">
+                            <input type="hidden" name="SubmissionId" value="@submission.SubmissionId" />
+                            <div class="modal-header border-0 pb-0">
+                                <h5 class="modal-title fw-bold text-navy">Grade Submission</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body p-4">
+                                <div class="text-center mb-4">
+                                    <div class="badge bg-info-subtle text-info p-2 rounded-3 mb-2">
+                                        <i class="fas fa-user-graduate me-1"></i> @submission.Student.FirstName @submission.Student.LastName
+                                    </div>
+                                    <p class="text-muted small mb-0">Assignment: @Model.Title</p>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-medium small text-dark">Award Marks (Out of @Model.MaxMarks)</label>
+                                    <div class="input-group text-dark">
+                                        <span class="input-group-text bg-white border-end-0"><i class="fas fa-award text-muted"></i></span>
+                                        <input type="number" name="Marks" class="form-control border-start-0 ps-0 text-dark" max="@Model.MaxMarks" min="0" placeholder="e.g. 85" required />
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-medium small text-dark">Feedback for Student</label>
+                                    <div class="input-group text-dark">
+                                        <span class="input-group-text bg-white border-end-0 align-items-start pt-2"><i class="fas fa-comment-alt text-muted"></i></span>
+                                        <textarea name="Feedback" class="form-control border-start-0 ps-0 text-dark" rows="4" placeholder="Mention strengths or areas for improvement..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer border-0 pt-0 pb-4 justify-content-center">
+                                <button type="button" class="btn btn-light rounded-pill px-4 me-2" data-bs-dismiss="modal">Later</button>
+                                <button type="submit" class="btn btn-info text-white rounded-pill px-5 fw-bold shadow-sm">
+                                    <i class="fas fa-check-circle me-1"></i> Submit Grade
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+}

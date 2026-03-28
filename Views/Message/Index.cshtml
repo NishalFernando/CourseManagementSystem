@@ -1,0 +1,40 @@
+@model IEnumerable<UCMS.Models.Message>
+
+@{
+    ViewData["Title"] = "Inbox";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+    <h2>My Inbox</h2>
+    <div>
+        <a asp-action="Send" class="btn btn-primary">Compose Message</a>
+        <a asp-action="Sent" class="btn btn-outline-secondary ms-2">Sent Messages</a>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-light text-center border p-5">
+        No messages in your inbox.
+    </div>
+}
+else
+{
+    <div class="list-group shadow-sm">
+        @foreach (var msg in Model)
+        {
+            <div class="list-group-item list-group-item-action @(msg.IsRead ? "" : "bg-light border-start border-primary border-4")">
+                <div class="d-flex w-100 justify-content-between mb-1">
+                    <h5 class="mb-1">From: @msg.Sender.FirstName @msg.Sender.LastName</h5>
+                    <small class="text-muted">@msg.SentAt.ToString("MMM dd, HH:mm")</small>
+                </div>
+                <p class="mb-1">@msg.MessageText</p>
+                <small class="text-muted">Email: @msg.Sender.Email</small>
+                @if (!msg.IsRead)
+                {
+                    <span class="badge bg-primary float-end">New</span>
+                }
+            </div>
+        }
+    </div>
+}

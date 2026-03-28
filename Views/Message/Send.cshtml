@@ -1,0 +1,59 @@
+@model UCMS.Models.Message
+
+@{
+    ViewData["Title"] = "Send Message";
+}
+
+<div class="row justify-content-center mt-4 mb-5 animate-fade-in">
+    <div class="col-md-8 col-lg-7">
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+            <div class="card-header bg-navy text-white text-center py-4 border-0">
+                <i class="fas fa-paper-plane fa-3x text-info mb-3"></i>
+                <h3 class="fw-bold mb-0">New Message</h3>
+                <p class="text-white-50 small mt-2">Communicate with students or lecturers directly</p>
+            </div>
+            <div class="card-body px-4 pb-4">
+                <form asp-action="Send" method="post">
+                    <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-medium small">Select Recipient</label>
+                        <div class="input-group">
+                            <span class="input-group-text border-end-0 bg-white">
+                                <i class="fas fa-user-friends text-muted"></i>
+                            </span>
+                            <select asp-for="ReceiverId" class="form-select border-start-0 ps-0" asp-items="ViewBag.Users" required>
+                                <option value="">-- Choose person to message --</option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="ReceiverId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-medium small">Your Message</label>
+                        <div class="input-group">
+                            <span class="input-group-text border-end-0 bg-white align-items-start pt-2">
+                                <i class="fas fa-comment-dots text-muted"></i>
+                            </span>
+                            <textarea asp-for="MessageText" class="form-control border-start-0 ps-0" rows="6" placeholder="Write your message here..." required></textarea>
+                        </div>
+                        <span asp-validation-for="MessageText" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center gap-3 pt-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4 flex-grow-1">
+                            <i class="fas fa-arrow-left me-1"></i> Back to Inbox
+                        </a>
+                        <button type="submit" class="btn btn-primary rounded-pill px-5 fw-bold shadow-sm flex-grow-1">
+                            <i class="fas fa-paper-plane me-1"></i> Send Now
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

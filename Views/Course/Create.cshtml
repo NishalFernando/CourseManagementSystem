@@ -1,0 +1,110 @@
+@model UCMS.Models.Course
+
+@{
+    ViewData["Title"] = "Create Course";
+}
+
+<div class="row justify-content-center mt-4 mb-5 animate-fade-in">
+    <div class="col-md-8 col-lg-7">
+        <div class="card auth-card shadow-lg border-0 mb-5">
+            <div class="card-header bg-white text-center py-4 border-0">
+                <i class="fas fa-plus-circle fa-3x text-info mb-3"></i>
+                <h3 class="fw-bold text-navy">Create New Course</h3>
+                <p class="text-muted small">Enter the details to add a new course to the system</p>
+            </div>
+            <div class="card-body px-4 pb-5">
+                <form asp-action="Create">
+                    <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <label asp-for="CourseCode" class="form-label fw-medium small">Course Code</label>
+                            <div class="input-group">
+                                <span class="input-group-text border-end-0 bg-white">
+                                    <i class="fas fa-barcode text-muted"></i>
+                                </span>
+                                <input asp-for="CourseCode" class="form-control border-start-0 ps-0" placeholder="e.g. CS101" />
+                            </div>
+                            <span asp-validation-for="CourseCode" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="CourseName" class="form-label fw-medium small">Course Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text border-end-0 bg-white">
+                                    <i class="fas fa-book text-muted"></i>
+                                </span>
+                                <input asp-for="CourseName" class="form-control border-start-0 ps-0" placeholder="e.g. Introduction to Programming" />
+                            </div>
+                            <span asp-validation-for="CourseName" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label fw-medium small">Course Description</label>
+                        <div class="input-group">
+                            <span class="input-group-text border-end-0 bg-white align-items-start pt-2">
+                                <i class="fas fa-align-left text-muted"></i>
+                            </span>
+                            <textarea asp-for="Description" class="form-control border-start-0 ps-0" rows="3" placeholder="Provide a brief overview of the course..."></textarea>
+                        </div>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <label asp-for="Credits" class="form-label fw-medium small">Credits</label>
+                            <div class="input-group">
+                                <span class="input-group-text border-end-0 bg-white">
+                                    <i class="fas fa-star text-muted"></i>
+                                </span>
+                                <input asp-for="Credits" class="form-control border-start-0 ps-0" type="number" placeholder="e.g. 3" />
+                            </div>
+                            <span asp-validation-for="Credits" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="MaxStudents" class="form-label fw-medium small">Max Students</label>
+                            <div class="input-group">
+                                <span class="input-group-text border-end-0 bg-white">
+                                    <i class="fas fa-users text-muted"></i>
+                                </span>
+                                <input asp-for="MaxStudents" class="form-control border-start-0 ps-0" type="number" placeholder="e.g. 50" />
+                            </div>
+                            <span asp-validation-for="MaxStudents" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="LecturerId" class="form-label fw-medium small">Lecturer</label>
+                        <div class="input-group">
+                            <span class="input-group-text border-end-0 bg-white">
+                                <i class="fas fa-chalkboard-teacher text-muted"></i>
+                            </span>
+                            <select asp-for="LecturerId" class="form-select border-start-0 ps-0" asp-items="ViewBag.Lecturers"></select>
+                        </div>
+                        <span asp-validation-for="LecturerId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4 d-flex align-items-center">
+                        <div class="form-check form-switch card p-2 border-0 bg-light-subtle shadow-none">
+                            <input class="form-check-input ms-0 me-2" type="checkbox" role="switch" asp-for="IsActive" checked>
+                            <label class="form-check-label fw-medium small text-navy ms-3" asp-for="IsActive">Set as Active Course</label>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center gap-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">
+                            <i class="fas fa-arrow-left me-1 small"></i> Back to List
+                        </a>
+                        <button type="submit" class="btn btn-primary rounded-pill px-5 fw-bold shadow-sm">
+                            <i class="fas fa-save me-1"></i> Create Course
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

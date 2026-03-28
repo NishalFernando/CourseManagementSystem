@@ -1,0 +1,137 @@
+@using UCMS.Models
+@{
+    ViewData["Title"] = "System Analytics";
+    var coursePopularity = ViewBag.CoursePopularity;
+    var coursePerformance = ViewBag.CoursePerformance;
+}
+
+<div class="mb-4 d-flex justify-content-between align-items-center mt-3 animate-fade-in">
+    <div>
+        <h2 class="fw-bold text-navy mb-1">
+            <i class="fas fa-chart-line text-info me-2"></i>Institutional Analytics
+        </h2>
+        <p class="text-muted mb-0">University-wide performance and engagement metrics</p>
+    </div>
+</div>
+
+<!-- Key Performance Indicators -->
+<div class="row g-4 mb-5 animate-fade-in">
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 text-center">
+            <div class="rounded-circle bg-info bg-opacity-10 text-info d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 50px; height: 50px;">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+            <h3 class="fw-bold text-navy mb-1">@ViewBag.TotalStudents</h3>
+            <p class="text-muted small mb-0">Total Students</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 text-center">
+            <div class="rounded-circle bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 50px; height: 50px;">
+                <i class="fas fa-percentage"></i>
+            </div>
+            <h3 class="fw-bold text-navy mb-1">@ViewBag.AvgEnrollmentRate.ToString("F1")%</h3>
+            <p class="text-muted small mb-0">Enrollment Rate</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 text-center">
+            <div class="rounded-circle bg-warning bg-opacity-10 text-warning d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 50px; height: 50px;">
+                <i class="fas fa-tasks"></i>
+            </div>
+            <h3 class="fw-bold text-navy mb-1">@ViewBag.SubmissionRate.ToString("F1")%</h3>
+            <p class="text-muted small mb-0">Submission Rate</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 text-center">
+            <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 50px; height: 50px;">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <h3 class="fw-bold text-navy mb-1">@ViewBag.TotalLecturers</h3>
+            <p class="text-muted small mb-0">Total Faculty</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 animate-fade-in">
+    <!-- Course Popularity Analysis -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white p-4 border-0 pb-0">
+                <h5 class="fw-bold text-navy mb-0">
+                    <i class="fas fa-fire-alt text-danger me-2"></i>Course Popularity
+                </h5>
+                <p class="text-muted small mb-0">Enrollment vs Maximum Capacity</p>
+            </div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="bg-light text-navy fw-bold small">
+                            <tr>
+                                <th>Course Title</th>
+                                <th>Fill Rate</th>
+                                <th class="text-end">Students</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var course in coursePopularity)
+                            {
+                                <tr>
+                                    <td class="fw-medium text-navy">@course.CourseName</td>
+                                    <td style="width: 150px;">
+                                        <div class="progress rounded-pill" style="height: 8px;">
+                                            <div class="progress-bar @(course.FillPercentage > 90 ? "bg-danger" : "bg-success")" 
+                                                 style="width: @course.FillPercentage%"></div>
+                                        </div>
+                                    </td>
+                                    <td class="text-end small">@course.EnrollmentCount / @course.MaxCapacity</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Performance Analysis -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white p-4 border-0 pb-0">
+                <h5 class="fw-bold text-navy mb-0">
+                    <i class="fas fa-medal text-warning me-2"></i>Course Performance
+                </h5>
+                <p class="text-muted small mb-0">Average Grade Percentage per Course</p>
+            </div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="bg-light text-navy fw-bold small">
+                            <tr>
+                                <th>Course Title</th>
+                                <th>Academic Performance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var perf in coursePerformance)
+                            {
+                                <tr>
+                                    <td class="fw-medium text-navy">@perf.CourseName</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <div class="progress rounded-pill flex-grow-1" style="height: 8px;">
+                                                <div class="progress-bar bg-info" style="width: @perf.AveragePercentage%"></div>
+                                            </div>
+                                            <span class="small fw-bold text-navy">@perf.AveragePercentage.ToString("F1")%</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

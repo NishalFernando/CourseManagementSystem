@@ -1,0 +1,51 @@
+## [Standard .NET GitIgnore]
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio 2015/2017/2019/2022 cache/options directory
+.vs/
+# Uncomment if you have tasks that create the .vs directory
+# .vs/
+
+# Environment-specific settings
+appsettings.json
+!appsettings.json
+appsettings.*.json
+!appsettings.Development.json
+
+# Tooling
+.tools/
+.config/dotnet-tools.json
+
+# Others
+*.tmp
+*.bak
+*.swp
+*.log
+.DS_Store
+build_output.txt
+
+# Handover Documentation (Excluded per request)
+TECHNICAL_SPECIFICATION.md
+INSTALLATION_GUIDE.md
+USER_MANUAL.md

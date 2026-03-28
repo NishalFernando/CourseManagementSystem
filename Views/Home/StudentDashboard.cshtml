@@ -1,0 +1,145 @@
+@model IEnumerable<UCMS.Models.Course>
+
+@{
+    ViewData["Title"] = "Student Dashboard";
+    var enrolled = ViewBag.EnrolledCourses as IEnumerable<UCMS.Models.Enrollment>;
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success mt-3 shadow-sm border-0">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger mt-3 shadow-sm border-0">@TempData["Error"]</div>
+}
+
+<div class="mb-4 mt-3 animate-fade-in">
+    <h2 class="fw-bold text-navy"><i class="fas fa-graduation-cap text-info me-2"></i>Student Dashboard</h2>
+    <p class="text-muted">Manage your learning journey and discover new courses.</p>
+</div>
+
+<ul class="nav nav-pills mb-4 shadow-sm p-2 rounded-4 bg-white animate-fade-in" id="pills-tab" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active rounded-pill px-4" id="pills-enrolled-tab" data-bs-toggle="pill" data-bs-target="#pills-enrolled" type="button" role="tab">
+        <i class="fas fa-book-reader me-1"></i> My Enrolled Courses
+    </button>
+  </li>
+  <li class="nav-item ms-2" role="presentation">
+    <button class="nav-link rounded-pill px-4" id="pills-available-tab" data-bs-toggle="pill" data-bs-target="#pills-available" type="button" role="tab">
+        <i class="fas fa-search me-1"></i> Available Courses
+    </button>
+  </li>
+</ul>
+
+<div class="tab-content animate-fade-in" id="pills-tabContent">
+  <div class="tab-pane fade show active" id="pills-enrolled" role="tabpanel">
+    @if (!enrolled.Any())
+    {
+        <div class="card border-0 shadow-sm rounded-4 p-5 text-center">
+            <div class="py-4">
+                <i class="fas fa-folder-open fa-4x text-light-blue opacity-25 mb-3"></i>
+                <h4 class="text-muted">No enrollments yet</h4>
+                <p class="text-muted small">You haven't joined any courses. Switch to "Available Courses" to start learning!</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var enrollment in enrolled)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 transition hover-shadow">
+                        <div class="card-body p-4 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title fw-bold text-navy mb-0">@enrollment.Course.CourseName</h5>
+                                <span class="badge bg-info-subtle text-info rounded-pill px-2 small">@enrollment.Course.CourseCode</span>
+                            </div>
+                            
+                            <p class="text-muted small mb-3">Lecturer: <span class="fw-bold text-navy">@enrollment.Course.Lecturer?.FirstName @enrollment.Course.Lecturer?.LastName</span></p>
+                            
+                            <p class="card-text text-muted small mb-4 flex-grow-1">
+                                @(enrollment.Course.Description?.Length > 100 ? enrollment.Course.Description.Substring(0, 100) + "..." : enrollment.Course.Description)
+                            </p>
+
+                            <div class="bg-light rounded-3 p-3 mb-4">
+                                <div class="row text-center">
+                                    <div class="col-6 border-end">
+                                        <div class="small text-muted">Credits</div>
+                                        <div class="fw-bold text-navy">@enrollment.Course.Credits</div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="small text-muted">Students</div>
+                                        <div class="fw-bold text-navy">@enrollment.Course.Enrollments?.Count / @enrollment.Course.MaxStudents</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex gap-2">
+                                <a asp-controller="Material" asp-action="Course" asp-route-id="@enrollment.CourseId" class="btn btn-primary rounded-pill px-3 flex-grow-1">
+                                    <i class="fas fa-file-pdf me-1"></i> Materials
+                                </a>
+                                <a asp-controller="Assignment" asp-action="Course" asp-route-id="@enrollment.CourseId" class="btn btn-warning rounded-pill px-3 text-white flex-grow-1">
+                                    <i class="fas fa-tasks me-1"></i> Assignments
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+  </div>
+  
+  <div class="tab-pane fade" id="pills-available" role="tabpanel">
+     <div class="row g-4">
+        @foreach (var course in Model)
+        {
+            var isFull = course.Enrollments?.Count >= course.MaxStudents;
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 transition hover-shadow">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title fw-bold text-navy mb-0">@course.CourseName</h5>
+                            <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 small">@course.CourseCode</span>
+                        </div>
+                        
+                        <p class="text-muted small mb-3">
+                            <i class="fas fa-user-tie text-info me-1"></i> 
+                            Lecturer: <span class="fw-bold text-navy">@course.Lecturer?.FirstName @course.Lecturer?.LastName</span>
+                        </p>
+                        
+                        <p class="card-text text-muted small mb-4 flex-grow-1 text-truncate-3">@course.Description</p>
+                        
+                        <div class="bg-light rounded-3 p-3 mb-4 border @(isFull ? "border-danger-subtle" : "")">
+                            <div class="row text-center">
+                                <div class="col-6 border-end">
+                                    <div class="small text-muted">Capacity</div>
+                                    <div class="fw-bold @(isFull ? "text-danger" : "text-navy")">
+                                        @course.Enrollments?.Count / @course.MaxStudents
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="small text-muted">Credits</div>
+                                    <div class="fw-bold text-navy">@course.Credits</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form asp-controller="Enrollment" asp-action="Enroll" method="post" class="mt-auto">
+                            <input type="hidden" name="courseId" value="@course.CourseId" />
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-outline-info rounded-pill fw-bold" @(isFull ? "disabled" : "")>
+                                    @if (isFull) { <span><i class="fas fa-times-circle me-1"></i> Course Full</span> }
+                                    else { <span><i class="fas fa-plus-circle me-1"></i> Enroll Now</span> }
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+  </div>
+</div>

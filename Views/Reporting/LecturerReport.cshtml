@@ -1,0 +1,101 @@
+@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "Lecturer Performance Report";
+}
+
+<div class="mb-4 d-flex justify-content-between align-items-center mt-3 animate-fade-in">
+    <div>
+        <h2 class="fw-bold text-navy mb-1">
+            <i class="fas fa-chart-pie text-info me-2"></i>My Academic Report
+        </h2>
+        <p class="text-muted mb-0">Workload analysis and student outcomes</p>
+    </div>
+</div>
+
+<!-- Performance Cards -->
+<div class="row g-4 mb-5 animate-fade-in">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 text-center border-start border-primary border-4">
+            <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 50px; height: 50px;">
+                <i class="fas fa-users"></i>
+            </div>
+            <h3 class="fw-bold text-navy mb-1">@ViewBag.TotalMyStudents</h3>
+            <p class="text-muted small mb-0">Total Enrolled Students</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 text-center border-start border-warning border-4">
+            <div class="rounded-circle bg-warning bg-opacity-10 text-warning d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 50px; height: 50px;">
+                <i class="fas fa-hourglass-half"></i>
+            </div>
+            <h3 class="fw-bold text-navy mb-1">@ViewBag.PendingGrading</h3>
+            <p class="text-muted small mb-0">Pending Grading</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 text-center border-start border-success border-4">
+            <div class="rounded-circle bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 50px; height: 50px;">
+                <i class="fas fa-check-double"></i>
+            </div>
+            <h3 class="fw-bold text-navy mb-1">@ViewBag.GradingCompletion.ToString("F1")%</h3>
+            <p class="text-muted small mb-0">Grading Completion</p>
+        </div>
+    </div>
+</div>
+
+<!-- Workload Analysis -->
+<div class="card border-0 shadow-sm rounded-4 animate-fade-in">
+    <div class="card-header bg-white p-4 border-0 pb-0">
+        <h5 class="fw-bold text-navy mb-0">
+            <i class="fas fa-briefcase text-info me-2"></i>Assignment Workload Analysis
+        </h5>
+    </div>
+    <div class="card-body p-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="bg-light text-navy fw-bold small">
+                    <tr>
+                        <th class="ps-4">Assignment Title</th>
+                        <th>Course</th>
+                        <th class="text-center">Submission Status</th>
+                        <th class="text-center">Grading Rate</th>
+                        <th class="text-end pe-4">Avg. Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var stat in Model)
+                    {
+                        var gradRate = stat.TotalSubmissions > 0 ? (double)stat.GradedSubmissions / stat.TotalSubmissions * 100 : 0;
+                        <tr>
+                            <td class="ps-4 fw-medium text-navy">@stat.Title</td>
+                            <td><span class="badge bg-light text-muted border">@stat.Course</span></td>
+                            <td class="text-center">
+                                <div class="fw-bold text-navy">@stat.TotalSubmissions</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">out of @stat.TotalEnrollments enrolled</div>
+                            </td>
+                            <td class="text-center" style="width: 150px;">
+                                <div class="progress rounded-pill mb-1 mx-auto" style="height: 6px; width: 100px;">
+                                    <div class="progress-bar @(gradRate == 100 ? "bg-success" : "bg-warning")" 
+                                         role="progressbar" 
+                                         style="width: @gradRate%"></div>
+                                </div>
+                                <small class="text-muted">@stat.GradedSubmissions / @stat.TotalSubmissions graded</small>
+                            </td>
+                            <td class="text-end pe-4">
+                                @if (stat.GradedSubmissions > 0)
+                                {
+                                    <span class="fw-bold text-success">@stat.AverageGrade.ToString("F1") / @stat.MaxMarks</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small italic">No grades Yet</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

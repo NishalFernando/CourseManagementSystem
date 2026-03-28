@@ -1,0 +1,76 @@
+@model UCMS.Models.Assignment
+
+@{
+    ViewData["Title"] = "Edit Assignment";
+}
+
+<div class="row justify-content-center mt-4 animate-fade-in">
+    <div class="col-md-8 col-lg-7">
+        <div class="card auth-card shadow-lg border-0 mb-5">
+            <div class="card-header bg-white text-center py-4 border-0">
+                <i class="fas fa-edit fa-3x text-warning mb-3"></i>
+                <h3 class="fw-bold text-navy">Edit Assignment</h3>
+                <p class="text-muted small">Update assignment details for <strong>@Model.Course?.CourseName</strong></p>
+            </div>
+            <div class="card-body px-4 pb-5">
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="AssignmentId" />
+                    <input type="hidden" asp-for="CourseId" />
+                    <input type="hidden" asp-for="CreatedBy" />
+
+                    <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-medium small">Assignment Title</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0"><i class="fas fa-heading text-muted"></i></span>
+                            <input asp-for="Title" class="form-control border-start-0 ps-0" placeholder="e.g. Final Report" required />
+                        </div>
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-medium small">Description</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0 align-items-start pt-2"><i class="fas fa-align-left text-muted"></i></span>
+                            <textarea asp-for="Description" class="form-control border-start-0 ps-0" rows="5" placeholder="Enter assignment instructions..."></textarea>
+                        </div>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-medium small">Due Date & Time</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0"><i class="fas fa-calendar-alt text-muted"></i></span>
+                                <input asp-for="Deadline" class="form-control border-start-0 ps-0" required />
+                            </div>
+                            <span asp-validation-for="Deadline" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-medium small">Maximum Score</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0"><i class="fas fa-graduation-cap text-muted"></i></span>
+                                <input asp-for="MaxMarks" class="form-control border-start-0 ps-0" required />
+                            </div>
+                            <span asp-validation-for="MaxMarks" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center gap-2 pt-3">
+                        <a asp-action="Course" asp-route-id="@Model.CourseId" class="btn btn-outline-secondary rounded-pill px-4">
+                            <i class="fas fa-arrow-left me-1 small"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-warning text-white rounded-pill px-5 fw-bold shadow-sm">
+                            <i class="fas fa-save me-1"></i> Update Assignment
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
